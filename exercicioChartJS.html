@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>exercicio ChartJS</title>
+  <link rel="stylesheet" href="chartJS.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Gráficos de Temperatura e Umidade</h1>
+  <div class="container">
+    <div class="ajuste">
+      <canvas id="graficoLinha"></canvas>
+    </div>
+    <div class="ajuste">
+      <canvas id="graficoBarra"></canvas>
+    </div>
+  </div>
+
+  <script>
+    const Linha = document.getElementById('graficoLinha');
+
+    new Chart(Linha, {
+      type: 'line',
+      data: {
+        labels: ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
+        datasets: [
+          {
+            label: 'Temperatura',
+            data: [30, 29, 28, 25, 22, 23],
+            borderColor: '#FF6384',
+            backgroundColor: '#FF6384',
+            tension: 0.3,
+            fill: false
+          },
+          {
+            label: 'Umidade',
+            data: [80, 82, 80, 85, 80, 83],
+            borderColor: '#36A2EB',
+            backgroundColor: '#36A2EB',
+            tension: 0.3,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+    const Barra = document.getElementById('graficoBarra');
+
+    new Chart(Barra, {
+      type: 'bar',
+      data: {
+        labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+        datasets: [
+          {
+            label: 'Temperatura Média',
+            data: [22, 24, 27, 23, 20, 18],
+            backgroundColor: '#FF6384'
+          },
+          {
+            label: 'Umidade Média',
+            data: [90, 89, 93, 87, 88, 82],
+            backgroundColor: '#36A2EB'
+          }
+        ]
+      },
+      options: {
+        responsive: false,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
